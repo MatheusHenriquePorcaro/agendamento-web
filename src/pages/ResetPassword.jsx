@@ -24,14 +24,17 @@ export default function ResetPassword() {
   return (
     <AuthCard title="Nova senha">
       {done ? (
-        <p>Senha alterada! <Link to="/login">Entrar agora</Link></p>
+        <p>Senha alterada. <Link to="/login">Entrar agora</Link></p>
       ) : !token ? (
         <p className="error">Link inválido. Peça um novo em "Esqueci minha senha".</p>
       ) : (
         <form onSubmit={submit}>
-          <label>Nova senha (mínimo 10 caracteres)<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={10} maxLength={72} /></label>
-          {error && <p className="error">{error}</p>}
-          <button className="btn">Salvar nova senha</button>
+          <label className="field"><span>Nova senha</span>
+            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={10} maxLength={72} autoComplete="new-password" />
+            <small>Mínimo de 10 caracteres.</small>
+          </label>
+          {error && <p className="error" role="alert">{error}</p>}
+          <button className="btn btn-block">Salvar nova senha</button>
         </form>
       )}
     </AuthCard>

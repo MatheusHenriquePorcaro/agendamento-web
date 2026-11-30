@@ -24,6 +24,12 @@ Em desenvolvimento, o Vite encaminha `/api` para `localhost:8080` (arquivo `vite
 | `/` | logado | agenda por período, cancelamento, link para copiar |
 | `/services`, `/professionals`, `/time-off`, `/settings` | dono | serviços, profissionais, folgas/feriados, expediente e plano |
 
+## Identidade visual
+
+Tema de barbearia: azul-marinho, vermelho de barber pole e fundo azulejo; Barlow Condensed (títulos, horários, preços) e Albert Sans (textos).
+Todas as cores e fontes estão como variáveis no topo de `src/styles.css`; para repaginar para outro tipo de negócio, comece por lá.
+As fontes vêm do Google Fonts (`index.html`). Para não depender de terceiros (e de questões de privacidade/LGPD), dá para hospedar as fontes no próprio projeto.
+
 ## Trocar o nome do produto
 
 Edite `BRAND_NAME` em `src/config.js`. Também mude o `<title>` em `index.html`.

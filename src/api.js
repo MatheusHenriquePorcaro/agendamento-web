@@ -35,7 +35,7 @@ export async function api(path, { method = 'GET', body, auth = true } = {}) {
   const data = await res.json().catch(() => null); // 202/204 não têm corpo
   if (!res.ok) {
     const fieldErrors = data?.errors ? Object.values(data.errors)[0] : null;
-    throw new ApiError(res.status, fieldErrors || data?.detail || 'Algo deu errado. Tente novamente.', data?.errors);
+    throw new ApiError(res.status, fieldErrors || data?.detail || `Algo deu errado (código ${res.status}). Tente novamente.`, data?.errors);
   }
   return data;
 }

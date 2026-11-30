@@ -17,7 +17,7 @@ export default function Services() {
     e.preventDefault();
     setError('');
     const priceCents = Math.round(parseFloat(String(form.price).replace(',', '.')) * 100);
-    if (Number.isNaN(priceCents)) return setError('Informe um preço válido (ex.: 50 ou 49,90)');
+    if (Number.isNaN(priceCents)) return setError('Informe um preço válido, como 50 ou 49,90.');
     const body = {
       name: form.name,
       description: form.description,
@@ -38,7 +38,8 @@ export default function Services() {
 
   function edit(s) {
     setEditing(s.id);
-    setForm({ name: s.name, description: s.description || '', duration: String(s.durationMinutes), price: (s.priceCents / 100).toFixed(2) });
+    setError('');
+    setForm({ name: s.name, description: s.description || '', duration: String(s.durationMinutes), price: (s.priceCents / 100).toFixed(2).replace('.', ',') });
   }
 
   async function toggle(s) {
@@ -55,32 +56,70 @@ export default function Services() {
 
   return (
     <>
-      <h2>Serviços</h2>
-      <form className="card" onSubmit={save}>
-        <h3>{editing ? 'Editar serviço' : 'Novo serviço'}</h3>
-        <label>Nome<input value={form.name} onChange={set('name')} required maxLength={120} /></label>
-        <label>Descrição (opcional)<input value={form.description} onChange={set('description')} maxLength={500} /></label>
-        <div className="row">
-          <label className="grow">Duração (minutos)<input type="number" min="5" max="480" step="5" value={form.duration} onChange={set('duration')} required /></label>
-          <label className="grow">Preço (R$)<input value={form.price} onChange={set('price')} placeholder="50,00" required /></label>
+      <div className="page-head">
+        <div>
+          <h1>Serviços</h1>
+          <p className="muted">É a tabela de preços que o cliente vê na hora de agendar.</p>
         </div>
-        {error && <p className="error">{error}</p>}
-        <div className="row">
-          <button className="btn">{editing ? 'Salvar alterações' : 'Adicionar'}</button>
-          {editing && <button type="button" className="btn ghost" onClick={() => { setEditing(null); setForm(empty); }}>Cancelar edição</button>}
-        </div>
-      </form>
+      </div>
 
-      {list.map((s) => (
-        <div className={`card row ${s.active ? '' : 'off'}`} key={s.id}>
-          <div className="grow">
-            <b>{s.name}</b> <span className="muted">· {s.durationMinutes} min · {money(s.priceCents)}</span>
-            {s.description && <div className="muted small">{s.description}</div>}
-          </div>
-          <button className="btn ghost small-btn" onClick={() => edit(s)}>Editar</button>
-          <button className="btn ghost small-btn" onClick={() => toggle(s)}>{s.active ? 'Desativar' : 'Reativar'}</button>
+      <div className="split">
+        <div>
+          {list.length === 0 ? (
+            <div className="empty">
+              <h3>Nenhum serviço cadastrado</h3>
+              <p className="muted">Comece com o corte. Preencha o formulário ao lado.</p>
+            </div>
+          ) : (
+            <div className="menu">
+              {list.map((s) => (
+                <div className={`menu-item ${s.active ? '' : 'is-off'}`} key={s.id}>
+                  <div className="menu-line">
+                    <span className="menu-name">{s.name}</span>
+                    <span className="leader" aria-hidden="true" />
+                    <span className="menu-price num">{money(s.priceCents)}</span>
+                  </div>
+                  <div className="menu-sub">
+                    {s.durationMinutes} min{s.description ? `. ${s.description}` : ''}
+                    {!s.active && <span className="badge badge-off">Desativado</span>}
+                  </div>
+                  <div className="menu-actions">
+                    <button className="text-btn" onClick={() => edit(s)}>Editar</button>
+                    <button className="text-btn" onClick={() => toggle(s)}>{s.active ? 'Desativar' : 'Reativar'}</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
-      ))}
+
+        <form className="panel aside-sticky" onSubmit={save}>
+          <h2>{editing ? 'Editar serviço' : 'Novo serviço'}</h2>
+          <label className="field"><span>Nome</span>
+            <input value={form.name} onChange={set('name')} required maxLength={120} placeholder="Corte masculino" />
+          </label>
+          <label className="field"><span>Descrição</span>
+            <input value={form.description} onChange={set('description')} maxLength={500} placeholder="Opcional" />
+          </label>
+          <div className="two">
+            <label className="field"><span>Duração (min)</span>
+              <input type="number" min="5" max="480" step="5" value={form.duration} onChange={set('duration')} required />
+            </label>
+            <label className="field"><span>Preço (R$)</span>
+              <input inputMode="decimal" value={form.price} onChange={set('price')} placeholder="40,00" required />
+            </label>
+          </div>
+          {error && <p className="error" role="alert">{error}</p>}
+          <div className="btn-row">
+            <button className="btn">{editing ? 'Salvar alterações' : 'Adicionar serviço'}</button>
+            {editing && (
+              <button type="button" className="btn btn-quiet" onClick={() => { setEditing(null); setForm(empty); setError(''); }}>
+                Cancelar
+              </button>
+            )}
+          </div>
+        </form>
+      </div>
     </>
   );
 }

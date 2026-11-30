@@ -26,16 +26,28 @@ export default function Register() {
   }
 
   return (
-    <AuthCard title="Criar conta (14 dias grátis)">
+    <AuthCard
+      title="Criar conta"
+      subtitle="14 dias grátis para testar tudo."
+      footer={<>Já tem conta? <Link to="/login">Entrar</Link></>}
+    >
       <form onSubmit={submit}>
-        <label>Nome do seu negócio<input value={form.businessName} onChange={set('businessName')} required maxLength={120} /></label>
-        <label>Seu nome<input value={form.name} onChange={set('name')} required maxLength={120} /></label>
-        <label>E-mail<input type="email" value={form.email} onChange={set('email')} required /></label>
-        <label>Senha (mínimo 10 caracteres)<input type="password" value={form.password} onChange={set('password')} required minLength={10} maxLength={72} /></label>
-        {error && <p className="error">{error}</p>}
-        <button className="btn" disabled={busy}>{busy ? 'Criando…' : 'Criar conta'}</button>
+        <label className="field"><span>Nome do negócio</span>
+          <input value={form.businessName} onChange={set('businessName')} required maxLength={120} placeholder="Ex.: Barbearia do Carlos" />
+        </label>
+        <label className="field"><span>Seu nome</span>
+          <input value={form.name} onChange={set('name')} required maxLength={120} autoComplete="name" />
+        </label>
+        <label className="field"><span>E-mail</span>
+          <input type="email" value={form.email} onChange={set('email')} required autoComplete="email" />
+        </label>
+        <label className="field"><span>Senha</span>
+          <input type="password" value={form.password} onChange={set('password')} required minLength={10} maxLength={72} autoComplete="new-password" />
+          <small>Mínimo de 10 caracteres.</small>
+        </label>
+        {error && <p className="error" role="alert">{error}</p>}
+        <button className="btn btn-block" disabled={busy}>{busy ? 'Criando…' : 'Criar conta'}</button>
       </form>
-      <p className="muted small">Já tem conta? <Link to="/login">Entrar</Link></p>
     </AuthCard>
   );
 }

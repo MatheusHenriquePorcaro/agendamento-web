@@ -20,17 +20,18 @@ export default function ForgotPassword() {
   }
 
   return (
-    <AuthCard title="Recuperar senha">
+    <AuthCard title="Recuperar senha" footer={<Link to="/login">Voltar para o login</Link>}>
       {sent ? (
-        <p>Se esse e-mail tiver cadastro, enviamos um link para criar uma nova senha. Confira também o spam.</p>
+        <p>Se esse e-mail tiver cadastro, enviamos um link para criar uma nova senha. Confira também a caixa de spam.</p>
       ) : (
         <form onSubmit={submit}>
-          <label>E-mail da sua conta<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-          {error && <p className="error">{error}</p>}
-          <button className="btn">Enviar link</button>
+          <label className="field"><span>E-mail da conta</span>
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          </label>
+          {error && <p className="error" role="alert">{error}</p>}
+          <button className="btn btn-block">Enviar link</button>
         </form>
       )}
-      <p className="muted small"><Link to="/login">Voltar para o login</Link></p>
     </AuthCard>
   );
 }

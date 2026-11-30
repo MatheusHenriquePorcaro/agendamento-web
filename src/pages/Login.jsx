@@ -26,15 +26,22 @@ export default function Login() {
   }
 
   return (
-    <AuthCard title="Entrar">
+    <AuthCard
+      title="Entrar"
+      subtitle="Acesse a agenda do seu negócio."
+      footer={<>Ainda não tem conta? <Link to="/register">Criar conta grátis</Link></>}
+    >
       <form onSubmit={submit}>
-        <label>E-mail<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-        <label>Senha<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
-        {error && <p className="error">{error}</p>}
-        <button className="btn" disabled={busy}>{busy ? 'Entrando…' : 'Entrar'}</button>
+        <label className="field"><span>E-mail</span>
+          <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </label>
+        <label className="field"><span>Senha</span>
+          <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        </label>
+        {error && <p className="error" role="alert">{error}</p>}
+        <button className="btn btn-block" disabled={busy}>{busy ? 'Entrando…' : 'Entrar'}</button>
       </form>
-      <p className="muted small"><Link to="/forgot-password">Esqueci minha senha</Link></p>
-      <p className="muted small">Ainda não tem conta? <Link to="/register">Criar conta grátis</Link></p>
+      <p className="small auth-link"><Link to="/forgot-password">Esqueci minha senha</Link></p>
     </AuthCard>
   );
 }
